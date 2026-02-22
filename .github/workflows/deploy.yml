@@ -34,3 +34,4 @@ jobs:
               docker-compose up -d --build
             fi
             echo "Deployment completed at $(date)"
+            echo "Dave is now in full control of the workflow. 🛠️"
