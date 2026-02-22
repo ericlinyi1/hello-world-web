@@ -1,4 +1,4 @@
-name: Deploy to VPS
+name: Deploy to VPS (Self-Updated by Dave)
 
 on:
   push:
@@ -27,9 +27,10 @@ jobs:
               git fetch origin master
               git reset --hard origin/master
             fi
-            # 尝试使用 docker compose (新版) 或 docker-compose (旧版)
+            # 自动识别 docker compose
             if command -v docker compose >/dev/null 2>&1; then
               docker compose up -d --build
             else
               docker-compose up -d --build
             fi
+            echo "Deployment completed at $(date)"
